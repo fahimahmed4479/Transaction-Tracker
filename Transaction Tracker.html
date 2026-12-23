@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="ocean" data-mode="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ধার-দেনা হিসাব | Lend & Borrow Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           1. BASE SEMANTIC COLORS & 7-THEME PALETTE SYSTEM
+           ========================================================= */
+        :root {
+            --color-debt: #EF4444;         /* Red: ধার দিয়েছি / ধার নিয়েছি */
+            --color-debt-bg: rgba(239, 68, 68, 0.14);
+            --color-debt-border: rgba(239, 68, 68, 0.42);
+
+            --color-return: #10B981;       /* Green: ফেরত পেয়েছি / ফেরত দিয়েছি */
+            --color-return-bg: rgba(16, 185, 129, 0.14);
+            --color-return-border: rgba(16, 185, 129, 0.42);
+
+            --color-warning: #F59E0B;
+            --color-warning-bg: rgba(245, 158, 11, 0.15);
+
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.18);
+            --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.28);
+        }
+
+        /* 1. Deep Ocean Blue (ডিপ ওশান ব্লু) - Default */
+        [data-theme="ocean"][data-mode="dark"] {
+            --bg-body: #07111E;
+            --bg-header: rgba(11, 25, 44, 0.94);
+            --bg-card: #112238;
+            --bg-card-hover: #172F4E;
+            --bg-input: #0B192C;
+            --brand-primary: #0077B6;
+            --brand-bright: #00B4D8;
+            --border-color: rgba(0, 180, 216, 0.24);
+            --border-strong: rgba(0, 180, 216, 0.55);
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+        }
+        [data-theme="ocean"][data-mode="light"] {
+            --bg-body: #EDF6FA;
+            --bg-header: rgba(255, 255, 255, 0.95);
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F3FAFD;
+            --bg-input: #F1F5F9;
+            --brand-primary: #0077B6;
+            --brand-bright: #0096C7;
+            --border-color: #CBD5E1;
+            --border-strong: #0077B6;
+            --text-primary: #0B192C;
+            --text-secondary: #334155;
+            --text-muted: #64748B;
+        }
+
+        /* 2. Beige (বেইজ) */
+        [data-theme="beige"][data-mode="dark"] {
+            --bg-body: #1E1A16;
+            --bg-header: rgba(38, 33, 27, 0.95);
+            --bg-card: #2A241E;
+            --bg-card-hover: #352E26;
+            --bg-input: #1E1A16;
+            --brand-primary: #A68A64;
+            --brand-bright: #D6BC96;
+            --border-color: rgba(214, 188, 150, 0.24);
+            --border-strong: rgba(214, 188, 150, 0.55);
+            --text-primary: #F5EFE6;
+            --text-secondary: #C7B9A5;
+            --text-muted: #938571;
+        }
+        [data-theme="beige"][data-mode="light"] {
+            --bg-body: #F5EFE6;
+            --bg-header: rgba(250, 246, 240, 0.95);
+            --bg-card: #FAF6F0;
+            --bg-card-hover: #EFE6D8;
+            --bg-input: #EDE3D5;
+            --brand-primary: #8C704E;
+            --brand-bright: #A68A64;
+            --border-color: #D8C9B5;
+            --border-strong: #8C704E;
+            --text-primary: #2D241B;
+            --text-secondary: #5C4C3A;
+            --text-muted: #84725E;
+        }
+
+        /* 3. Cream (ক্রিম) */
+        [data-theme="cream"][data-mode="dark"] {
+            --bg-body: #232018;
+            --bg-header: rgba(43, 39, 30, 0.95);
+            --bg-card: #2E2A20;
+            --bg-card-hover: #3A3528;
+            --bg-input: #211E16;
+            --brand-primary: #C4A46A;
+            --brand-bright: #E5C88F;
+            --border-color: rgba(229, 200, 143, 0.25);
+            --border-strong: rgba(229, 200, 143, 0.55);
+            --text-primary: #FDF8EC;
+            --text-secondary: #D4C8AD;
+            --text-muted: #9E9178;
+        }
+        [data-theme="cream"][data-mode="light"] {
+            --bg-body: #FFFDF5;
+            --bg-header: rgba(255, 253, 245, 0.96);
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #FAF4E4;
+            --bg-input: #F5EEDD;
+            --brand-primary: #A6833E;
+            --brand-bright: #C4A056;
+            --border-color: #E6DAC0;
+            --border-strong: #A6833E;
+            --text-primary: #2B2415;
+            --text-secondary: #5E5135;
+            --text-muted: #8C7D5C;
+        }
+
+        /* 4. Deep Forest Green (ডিপ ফরেস্ট গ্রিন) */
+        [data-theme="forest"][data-mode="dark"] {
+            --bg-body: #091712;
+            --bg-header: rgba(13, 31, 24, 0.94);
+            --bg-card: #122B22;
+            --bg-card-hover: #183A2E;
+            --bg-input: #0B1D16;
+            --brand-primary: #1F7A5A;
+            --brand-bright: #34D399;
+            --border-color: rgba(52, 211, 153, 0.22);
+            --border-strong: rgba(52, 211, 153, 0.50);
+            --text-primary: #ECFDF5;
+            --text-secondary: #9AC2B0;
+            --text-muted: #648C7B;
+        }
+        [data-theme="forest"][data-mode="light"] {
+            --bg-body: #ECF5F0;
+            --bg-header: rgba(247, 252, 249, 0.95);
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #E3F0E9;
+            --bg-input: #E6F0EA;
+            --brand-primary: #166549;
+            --brand-bright: #1F8A64;
+            --border-color: #C0DACB;
+            --border-strong: #166549;
+            --text-primary: #0F261D;
+            --text-secondary: #345446;
+            --text-muted: #5F8071;
+        }
+
+        /* 5. Midnight Blue (মিডনাইট ব্লু) */
+        [data-theme="midnight"][data-mode="dark"] {
+            --bg-body: #090E23;
+            --bg-header: rgba(15, 22, 48, 0.94);
+            --bg-card: #141C3D;
+            --bg-card-hover: #1C2754;
+            --bg-input: #0D132B;
+            --brand-primary: #4338CA;
+            --brand-bright: #818CF8;
+            --border-color: rgba(129, 140, 248, 0.25);
+            --border-strong: rgba(129, 140, 248, 0.55);
+            --text-primary: #EEF2FF;
+            --text-secondary: #A5B4FC;
+            --text-muted: #7080B5;
+        }
+        [data-theme="midnight"][data-mode="light"] {
+            --bg-body: #EEF0FA;
+            --bg-header: rgba(255, 255, 255, 0.95);
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #E8ECFA;
+            --bg-input: #E6EAF7;
+            --brand-primary: #3730A3;
+            --brand-bright: #4F46E5;
+            --border-color: #C7D2FE;
+            --border-strong: #3730A3;
+            --text-primary: #14193B;
+            --text-secondary: #3A4270;
+            --text-muted: #6972A1;
+        }
+
+        /* 6. Charcoal (চারকোল) */
+        [data-theme="charcoal"][data-mode="dark"] {
+            --bg-body: #141517;
+            --bg-header: rgba(26, 27, 30, 0.95);
+            --bg-card: #212327;
+            --bg-card-hover: #2C2F35;
+            --bg-input: #17181B;
+            --brand-primary: #525866;
+            --brand-bright: #9CA3AF;
+            --border-color: rgba(156, 163, 175, 0.24);
+            --border-strong: rgba(209, 213, 219, 0.50);
+            --text-primary: #F3F4F6;
+            --text-secondary: #9CA3AF;
+            --text-muted: #6B7280;
+        }
+        [data-theme="charcoal"][data-mode="light"] {
+            --bg-body: #F3F4F6;
+            --bg-header: rgba(255, 255, 255, 0.95);
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #ECEEF2;
+            --bg-input: #E5E7EB;
+            --brand-primary: #374151;
+            --brand-bright: #4B5563;
+            --border-color: #D1D5DB;
+            --border-strong: #374151;
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --text-muted: #6B7280;
+        }
+
+        /* 7. Burgundy (বারগান্ডি) */
+        [data-theme="burgundy"][data-mode="dark"] {
+            --bg-body: #1A0B10;
+            --bg-header: rgba(38, 15, 22, 0.95);
+            --bg-card: #2E131C;
+            --bg-card-hover: #3E1A26;
+            --bg-input: #210D14;
+            --brand-primary: #8E243B;
+            --brand-bright: #E11D48;
+            --border-color: rgba(225, 29, 72, 0.25);
+            --border-strong: rgba(244, 63, 94, 0.55);
+            --text-primary: #FFF1F2;
+            --text-secondary: #FDA4AF;
+            --text-muted: #B0707C;
+        }
+        [data-theme="burgundy"][data-mode="light"] {
+            --bg-body: #FBF1F3;
+            --bg-header: rgba(255, 250, 251, 0.95);
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F7E4E8;
+            --bg-input: #F2DCE1;
+            --brand-primary: #801B32;
+            --brand-bright: #9F2440;
+            --border-color: #E8C5CD;
+            --border-strong: #801B32;
+            --text-primary: #2D0C14;
+            --text-secondary: #6B3340;
+            --text-muted: #96616D;
+        }
+
+        [data-mode="light"] {
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.10);
+        }
+
+        /* =========================================================
+           2. GLOBAL LAYOUT
+           ========================================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.5;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 16px 40px;
+        }
+
+        /* =========================================================
+           3. HEADER & SINGLE COLOR THEME DROPDOWN BUTTON
+           ========================================================= */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background-color: var(--bg-header);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .header-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-bright));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0 14px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .btn:active { transform: scale(0.97); }
+
+        .btn-icon {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            min-width: 38px;
+            padding: 0 11px;
+        }
+
+        .btn-icon:hover {
+            border-color: var(--brand-bright);
+            color: var(--brand-bright);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-bright));
+            color: #FFFFFF;
+            padding: 0 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--brand-bright);
+            background-color: var(--bg-card-hover);
+        }
+
+        /* Single Color Theme Dropdown */
+        .theme-dropdown-wrap {
+            position: relative;
+        }
+
+        .theme-dot-preview {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-bright));
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            flex-shrink: 0;
+        }
+
+        .theme-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            width: 215px;
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 6px;
+            box-shadow: var(--shadow-md);
+            display: none;
+            flex-direction: column;
+            gap: 3px;
+            z-index: 350;
+        }
+
+        .theme-menu.open {
+            display: flex;
+            animation: fadeIn 0.16s ease;
+        }
+
+        .theme-option-btn {
+            width: 100%;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .theme-option-btn:hover {
+            background-color: var(--bg-card-hover);
+        }
+
+        .theme-option-btn.active {
+            background-color: var(--bg-input);
+            border-color: var(--brand-bright);
+            color: var(--brand-bright);
+        }
+
+        .swatch-circle {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            flex-shrink: 0;
+        }
+
+        .swatch-ocean { background: linear-gradient(135deg, #0077B6, #00B4D8); }
+        .swatch-beige { background: linear-gradient(135deg, #A68A64, #E6D5BC); }
+        .swatch-cream { background: linear-gradient(135deg, #C4A46A, #FFF8E7); }
+        .swatch-forest { background: linear-gradient(135deg, #0D3B2A, #34D399); }
+        .swatch-midnight { background: linear-gradient(135deg, #1E1B4B, #6366F1); }
+        .swatch-charcoal { background: linear-gradient(135deg, #1F2937, #9CA3AF); }
+        .swatch-burgundy { background: linear-gradient(135deg, #6B1328, #E11D48); }
+
+        /* =========================================================
+           4. TWO SEPARATE PAGE NAVIGATION TABS
+           ========================================================= */
+        .page-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 6px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .page-tab-btn {
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 700;
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid transparent;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .page-tab-btn:hover {
+            background-color: var(--bg-card-hover);
+            color: var(--text-primary);
+        }
+
+        .page-tab-btn.active {
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-bright));
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+        }
+
+        .tab-count {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.18);
+        }
+
+        /* =========================================================
+           5. SUMMARY CARDS (ACTIVE PAGE)
+           ========================================================= */
+        .summary-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .summary-card {
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .summary-card.debt {
+            border-color: var(--color-debt-border);
+            background: linear-gradient(155deg, var(--color-debt-bg), var(--bg-card) 68%);
+        }
+
+        .summary-card.returned {
+            border-color: var(--color-return-border);
+            background: linear-gradient(155deg, var(--color-return-bg), var(--bg-card) 68%);
+        }
+
+        .summary-card.balance {
+            border-color: var(--border-strong);
+        }
+
+        .summary-label {
+            font-size: 0.80rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .summary-value {
+            font-size: 1.45rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .summary-sub {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .text-debt { color: var(--color-debt) !important; }
+        .text-return { color: var(--color-return) !important; }
+        .text-brand { color: var(--brand-bright) !important; }
+
+        /* =========================================================
+           6. CRISP 4-CORNERED CGA- ID BOX
+           ========================================================= */
+        .cga-id-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            border: 1.5px solid var(--brand-bright);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            user-select: none;
+        }
+
+        .cga-id-box:hover {
+            background-color: var(--brand-bright);
+            color: #0B192C;
+            border-color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .cga-id-box.active {
+            background-color: var(--brand-bright);
+            color: #0B192C;
+            border-color: #FFFFFF;
+            box-shadow: 0 0 0 2px var(--border-strong);
+        }
+
+        /* =========================================================
+           7. PERSONS DIRECTORY & FOCUSED LEDGER BANNER
+           ========================================================= */
+        .section-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .count-badge {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 210px;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 36px;
+            padding: 0 12px 0 34px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-input:focus { border-color: var(--brand-bright); }
+
+        .persons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 12px;
+        }
+
+        .person-card {
+            background-color: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .person-card:hover {
+            border-color: var(--brand-bright);
+            background-color: var(--bg-card-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .person-card.active {
+            border-color: var(--brand-bright);
+            box-shadow: 0 0 0 2px var(--border-strong);
+        }
+
+        .person-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .person-card-name {
+            font-size: 0.98rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .person-card-meta {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .person-card-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .p-stat-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 5px 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .p-stat-label {
+            font-size: 0.66rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .p-stat-val {
+            font-size: 0.80rem;
+            font-weight: 700;
+        }
+
+        /* Focused Person-wise Ledger Banner */
+        .ledger-banner {
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--brand-bright);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-md);
+            display: none;
+        }
+
+        .ledger-banner.show {
+            display: block;
+            animation: fadeIn 0.22s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ledger-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .ledger-person {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ledger-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-bright));
+            color: #FFFFFF;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ledger-name-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ledger-contact {
+            font-size: 0.80rem;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .ledger-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ledger-stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .ledger-stat {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .ledger-stat .lbl {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .ledger-stat .val {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           8. COLLAPSIBLE SMART REMINDERS
+           ========================================================= */
+        .reminder-banner {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            margin-bottom: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .reminder-toggle {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .reminder-toggle-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .urgent-badge {
+            background-color: var(--color-debt);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+
+        .reminder-list {
+            display: none;
+            padding: 0 14px 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .reminder-list.open {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 10px;
+        }
+
+        .reminder-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background-color: var(--bg-input);
+            border-left: 3px solid var(--color-warning);
+            font-size: 0.84rem;
+        }
+
+        .reminder-item.overdue {
+            border-left-color: var(--color-debt);
+            background-color: var(--color-debt-bg);
+        }
+
+        /* =========================================================
+           9. TRANSACTION TABLE
+           ========================================================= */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .filter-pills {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-input);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .pill:hover {
+            border-color: var(--brand-bright);
+            color: var(--text-primary);
+        }
+
+        .pill.active {
+            background-color: var(--brand-primary);
+            border-color: var(--brand-bright);
+            color: #FFFFFF;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+        }
+
+        th {
+            text-align: left;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            padding: 10px 8px;
+            border-bottom: 1.5px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.86rem;
+            vertical-align: middle;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background-color: var(--bg-card-hover); }
+
+        .person-cell {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .type-debt { background: var(--color-debt-bg); color: var(--color-debt); border: 1px solid var(--color-debt-border); }
+        .type-return { background: var(--color-return-bg); color: var(--color-return); border: 1px solid var(--color-return-border); }
+
+        .status-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        .status-pending { background: var(--color-warning-bg); color: var(--color-warning); }
+        .status-settled { background: var(--color-return-bg); color: var(--color-return); }
+        .status-overdue { background: var(--color-debt-bg); color: var(--color-debt); }
+
+        .action-btns {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .icon-btn-sm {
+            width: 28px;
+            height: 28px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-input);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .icon-btn-sm:hover { border-color: var(--brand-bright); color: var(--text-primary); }
+        .icon-btn-sm.settle:hover { background: var(--color-return-bg); border-color: var(--color-return); color: var(--color-return); }
+        .icon-btn-sm.del:hover { background: var(--color-debt-bg); border-color: var(--color-debt); color: var(--color-debt); }
+
+        .empty-state {
+            text-align: center;
+            padding: 24px 12px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* =========================================================
+           10. MODAL & TOAST
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 500;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal {
+            width: 100%;
+            max-width: 560px;
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 16px 18px;
+            overflow-y: auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group.full { grid-column: 1 / -1; }
+
+        .form-group label {
+            font-size: 0.80rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            height: 38px;
+            padding: 0 11px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.86rem;
+            outline: none;
+        }
+
+        .form-control:focus { border-color: var(--brand-bright); }
+
+        .type-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .type-option input { display: none; }
+
+        .type-option label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border-color);
+            background-color: var(--bg-input);
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .type-option input[value="lent"]:checked + label,
+        .type-option input[value="borrowed"]:checked + label {
+            border-color: var(--color-debt);
+            background: var(--color-debt-bg);
+            color: var(--color-debt);
+        }
+
+        .type-option input[value="received"]:checked + label,
+        .type-option input[value="paid"]:checked + label {
+            border-color: var(--color-return);
+            background: var(--color-return-bg);
+            color: var(--color-return);
+        }
+
+        .modal-footer {
+            padding: 12px 18px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border: 1.5px solid var(--brand-bright);
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transition: all 0.25s ease;
+            z-index: 600;
+            pointer-events: none;
+        }
+
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* =========================================================
+           11. RESPONSIVE
+           ========================================================= */
+        @media (max-width: 720px) {
+            .page-tabs { grid-template-columns: 1fr; }
+            .summary-strip { grid-template-columns: 1fr; }
+            .ledger-stats-row { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .person-card-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 data-i18n="appTitle">ধার-দেনা হিসাব</h1>
+                    <p data-i18n="appSubtitle">ব্যক্তিগত খাতা ও লেনদেন ট্র্যাকার</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <!-- SINGLE COLOR THEME BUTTON WITH DROPDOWN FOR ALL 7 COLORS -->
+                <div class="theme-dropdown-wrap" id="themeDropdownWrap">
+                    <button type="button" class="btn btn-icon" id="themeDropdownBtn" aria-haspopup="true" aria-expanded="false">
+                        <span class="theme-dot-preview" aria-hidden="true"></span>
+                        <span data-i18n="colorBtn">কালার</span>
+                        <span style="font-size:0.7rem; opacity:0.8;">▾</span>
+                    </button>
+                    <div class="theme-menu" id="themeMenu" role="menu">
+                        <button type="button" class="theme-option-btn" data-set-theme="ocean" role="menuitem">
+                            <span class="swatch-circle swatch-ocean"></span>
+                            <span data-i18n="themeOcean">ডিপ ওশান ব্লু</span>
+                        </button>
+                        <button type="button" class="theme-option-btn" data-set-theme="beige" role="menuitem">
+                            <span class="swatch-circle swatch-beige"></span>
+                            <span data-i18n="themeBeige">বেইজ</span>
+                        </button>
+                        <button type="button" class="theme-option-btn" data-set-theme="cream" role="menuitem">
+                            <span class="swatch-circle swatch-cream"></span>
+                            <span data-i18n="themeCream">ক্রিম</span>
+                        </button>
+                        <button type="button" class="theme-option-btn" data-set-theme="forest" role="menuitem">
+                            <span class="swatch-circle swatch-forest"></span>
+                            <span data-i18n="themeForest">ডিপ ফরেস্ট গ্রিন</span>
+                        </button>
+                        <button type="button" class="theme-option-btn" data-set-theme="midnight" role="menuitem">
+                            <span class="swatch-circle swatch-midnight"></span>
+                            <span data-i18n="themeMidnight">মিডনাইট ব্লু</span>
+                        </button>
+                        <button type="button" class="theme-option-btn" data-set-theme="charcoal" role="menuitem">
+                            <span class="swatch-circle swatch-charcoal"></span>
+                            <span data-i18n="themeCharcoal">চারকোল</span>
+                        </button>
+                        <button type="button" class="theme-option-btn" data-set-theme="burgundy" role="menuitem">
+                            <span class="swatch-circle swatch-burgundy"></span>
+                            <span data-i18n="themeBurgundy">বারগান্ডি</span>
+                        </button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-icon" id="langToggle" title="Switch Language">EN</button>
+                <button type="button" class="btn btn-icon" id="modeToggle" title="Toggle Dark/Light Mode">☀</button>
+                <button type="button" class="btn btn-primary" id="addNewBtn">+ <span data-i18n="newTransaction">নতুন লেনদেন</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 1. TWO SEPARATE PAGES NAVIGATION TABS -->
+        <nav class="page-tabs" aria-label="Ledger Pages">
+            <button type="button" class="page-tab-btn active" data-page="groupA" id="tabGroupA">
+                <span>↗</span>
+                <span data-i18n="pageATitle">ধার দিয়েছি ও ফেরত পেয়েছি</span>
+                <span class="tab-count" id="tabCountA">0</span>
+            </button>
+            <button type="button" class="page-tab-btn" data-page="groupB" id="tabGroupB">
+                <span>↙</span>
+                <span data-i18n="pageBTitle">ধার নিয়েছি ও ফেরত দিয়েছি</span>
+                <span class="tab-count" id="tabCountB">0</span>
+            </button>
+        </nav>
+
+        <!-- 2. SUMMARY CARDS FOR THE ACTIVE PAGE -->
+        <section class="summary-strip" aria-label="Page Summary">
+            <div class="summary-card debt">
+                <span class="summary-label" id="sumDebtLabel">মোট ধার দিয়েছি</span>
+                <span class="summary-value text-debt" id="sumDebtVal">৳ ০</span>
+                <span class="summary-sub" id="sumDebtSub">লাল (ধার)</span>
+            </div>
+            <div class="summary-card returned">
+                <span class="summary-label" id="sumReturnLabel">মোট ফেরত পেয়েছি</span>
+                <span class="summary-value text-return" id="sumReturnVal">৳ ০</span>
+                <span class="summary-sub" id="sumReturnSub">সবুজ (ফেরত)</span>
+            </div>
+            <div class="summary-card balance">
+                <span class="summary-label" id="sumBalLabel">বকেয়া পাবো</span>
+                <span class="summary-value" id="sumBalVal">৳ ০</span>
+                <span class="summary-sub" id="sumBalSub">আপনি পাবেন</span>
+            </div>
+        </section>
+
+        <!-- 3. FRONT-AND-CENTER PERSONS DIRECTORY (SCOPED TO ACTIVE PAGE) -->
+        <section class="section-card" aria-label="Persons Directory">
+            <div class="section-header">
+                <div class="section-title">
+                    <span data-i18n="personsTitle">যাদের সাথে লেনদেন</span>
+                    <span class="count-badge" id="personsCount">0</span>
+                </div>
+                <div class="search-wrap" style="max-width: 320px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" class="search-input" id="personSearch" data-i18n-placeholder="personSearchPlaceholder" placeholder="নাম, ফোন বা FH-001 লিখে খুঁজুন...">
+                </div>
+            </div>
+            <div class="persons-grid" id="personsGrid"></div>
+            <div class="empty-state" id="personsEmpty" style="display: none;" data-i18n="noPersonsFound">কোনো ব্যক্তি পাওয়া যায়নি।</div>
+        </section>
+
+        <!-- 4. FOCUSED PERSON-WISE LEDGER BANNER -->
+        <section class="ledger-banner" id="ledgerBanner" aria-label="Person Ledger View">
+            <div class="ledger-top">
+                <div class="ledger-person">
+                    <div class="ledger-avatar" id="ledgerAvatar">ত</div>
+                    <div>
+                        <div class="ledger-name-row">
+                            <h2 id="ledgerName">নাম</h2>
+                            <span class="cga-id-box active" id="ledgerId">FH-001</span>
+                        </div>
+                        <div class="ledger-contact">
+                            <span id="ledgerPhone">📞 -</span>
+                            <span id="ledgerAddress">📍 -</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ledger-actions">
+                    <button type="button" class="btn btn-primary" id="ledgerAddBtn">+ <span data-i18n="addForPerson">এই ব্যক্তির নতুন লেনদেন</span></button>
+                    <button type="button" class="btn btn-outline" id="ledgerBackBtn">← <span data-i18n="backToAll">সব লেনদেন দেখুন</span></button>
+                </div>
+            </div>
+            <div class="ledger-stats-row">
+                <div class="ledger-stat">
+                    <span class="lbl" id="ledgerDebtLabel">ধার দিয়েছি</span>
+                    <span class="val text-debt" id="ledgerDebtVal">৳ ০</span>
+                </div>
+                <div class="ledger-stat">
+                    <span class="lbl" id="ledgerReturnLabel">ফেরত পেয়েছি</span>
+                    <span class="val text-return" id="ledgerReturnVal">৳ ০</span>
+                </div>
+                <div class="ledger-stat">
+                    <span class="lbl" id="ledgerBalLabel">বকেয়া পাবো</span>
+                    <span class="val" id="ledgerBalVal">৳ ০</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. COLLAPSIBLE SMART REMINDERS -->
+        <section class="reminder-banner" aria-label="Smart Reminders">
+            <button class="reminder-toggle" id="reminderToggle" type="button">
+                <span class="reminder-toggle-left">
+                    <span>🔔</span>
+                    <span data-i18n="smartReminders">স্মার্ট রিমাইন্ডার</span>
+                    <span class="urgent-badge" id="reminderCount">0</span>
+                    <span id="reminderSummaryText" style="font-weight: 400; color: var(--text-secondary); font-size: 0.80rem;"></span>
+                </span>
+                <span id="reminderChevron">▼</span>
+            </button>
+            <div class="reminder-list" id="reminderList"></div>
+        </section>
+
+        <!-- 6. TRANSACTION HISTORY TABLE -->
+        <section class="section-card" aria-label="Transaction History">
+            <div class="section-header">
+                <div class="section-title">
+                    <span data-i18n="historyTitle">লেনদেনের ইতিহাস</span>
+                    <span class="count-badge" id="txCount">0</span>
+                </div>
+            </div>
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" class="search-input" id="txSearch" data-i18n-placeholder="txSearchPlaceholder" placeholder="লেনদেনের কারণ, নাম বা FH-001 লিখে খুঁজুন...">
+                </div>
+                <div class="filter-pills" id="filterPills"></div>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-i18n="colPerson">আইডি ও ব্যক্তির তথ্য</th>
+                            <th data-i18n="colType">ধরন</th>
+                            <th data-i18n="colAmount">পরিমাণ</th>
+                            <th data-i18n="colReason">লেনদেনের কারণ</th>
+                            <th data-i18n="colDate">ফেরতের তারিখ ও সময়</th>
+                            <th data-i18n="colStatus">অবস্থা</th>
+                            <th data-i18n="colActions">অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="txTableBody"></tbody>
+                </table>
+            </div>
+            <div class="empty-state" id="txEmpty" style="display: none;" data-i18n="noTransactions">কোনো লেনদেন পাওয়া যায়নি।</div>
+        </section>
+    </main>
+
+    <!-- ADD / EDIT MODAL -->
+    <div class="modal-backdrop" id="txModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle" data-i18n="newTransaction">নতুন লেনদেন</h3>
+                <button class="icon-btn-sm" id="modalCloseBtn" type="button" aria-label="Close">✕</button>
+            </div>
+            <form id="txForm">
+                <div class="modal-body">
+                    <input type="hidden" id="editTxId">
+                    <div class="form-grid">
+                        <div class="form-group full">
+                            <label for="personSelect" data-i18n="selectPersonLabel">ব্যক্তি নির্বাচন করুন</label>
+                            <select class="form-control" id="personSelect"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputPersonId" data-i18n="personIdLabel">আইডি (FH-)</label>
+                            <input type="text" class="form-control" id="inputPersonId" readonly style="font-weight:700; color:var(--brand-bright);">
+                        </div>
+                        <div class="form-group">
+                            <label for="inputName" data-i18n="nameLabel">নাম *</label>
+                            <input type="text" class="form-control" id="inputName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputPhone" data-i18n="phoneLabel">ফোন নম্বর</label>
+                            <input type="text" class="form-control" id="inputPhone">
+                        </div>
+                        <div class="form-group">
+                            <label for="inputAddress" data-i18n="addressLabel">ঠিকানা / নোট</label>
+                            <input type="text" class="form-control" id="inputAddress">
+                        </div>
+                        <div class="form-group full">
+                            <label data-i18n="typeLabel">লেনদেনের ধরন *</label>
+                            <div class="type-selector">
+                                <div class="type-option">
+                                    <input type="radio" name="txType" id="type_lent" value="lent" checked>
+                                    <label for="type_lent">↗ <span data-i18n="typeLent">ধার দিয়েছি</span></label>
+                                </div>
+                                <div class="type-option">
+                                    <input type="radio" name="txType" id="type_received" value="received">
+                                    <label for="type_received">↓ <span data-i18n="typeReceived">ফেরত পেয়েছি</span></label>
+                                </div>
+                                <div class="type-option">
+                                    <input type="radio" name="txType" id="type_borrowed" value="borrowed">
+                                    <label for="type_borrowed">↙ <span data-i18n="typeBorrowed">ধার নিয়েছি</span></label>
+                                </div>
+                                <div class="type-option">
+                                    <input type="radio" name="txType" id="type_paid" value="paid">
+                                    <label for="type_paid">↑ <span data-i18n="typePaid">ফেরত দিয়েছি</span></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputAmount" data-i18n="amountLabel">পরিমাণ (৳) *</label>
+                            <input type="number" class="form-control" id="inputAmount" min="1" step="any" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputStatus" data-i18n="statusLabel">অবস্থা</label>
+                            <select class="form-control" id="inputStatus">
+                                <option value="pending" data-i18n="statusPending">বাকি আছে</option>
+                                <option value="settled" data-i18n="statusSettled">পরিশোধিত</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label for="inputReason" data-i18n="reasonLabel">লেনদেনের কারণ *</label>
+                            <input type="text" class="form-control" id="inputReason" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputDueDate" data-i18n="dueDateLabel">ফেরতের তারিখ</label>
+                            <input type="date" class="form-control" id="inputDueDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="inputDueTime" data-i18n="dueTimeLabel">সময়</label>
+                            <input type="time" class="form-control" id="inputDueTime">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="modalCancelBtn" data-i18n="cancelBtn">বাতিল</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="saveBtn">সংরক্ষণ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const STORAGE_KEY = 'lend_borrow_tracker_v5';
+            const PREF_KEY = 'lend_borrow_prefs_v4';
+
+            const DEFAULT_TRANSACTIONS = [
+                {
+                    id: 'tx-1',
+                    personId: 'FH-001',
+                    name: 'তানভীর হাসান',
+                    phone: '01711-223344',
+                    address: 'নতুন বাজার, মুক্তাগাছা',
+                    type: 'lent',
+                    amount: 5000,
+                    reason: 'ব্যক্তিগত প্রয়োজনে ধার',
+                    dueDate: '2026-12-20',
+                    dueTime: '18:00',
+                    status: 'pending'
+                },
+                {
+                    id: 'tx-2',
+                    personId: 'FH-001',
+                    name: 'তানভীর হাসান',
+                    phone: '01711-223344',
+                    address: 'নতুন বাজার, মুক্তাগাছা',
+                    type: 'received',
+                    amount: 2000,
+                    reason: 'প্রথম কিস্তি ফেরত',
+                    dueDate: '2026-12-21',
+                    dueTime: '11:30',
+                    status: 'settled'
+                },
+                {
+                    id: 'tx-3',
+                    personId: 'FH-002',
+                    name: 'নাদিয়া ইসলাম',
+                    phone: '01812-334455',
+                    address: 'স্টেশন রোড, ময়মনসিংহ',
+                    type: 'borrowed',
+                    amount: 3000,
+                    reason: 'বই ও কোর্স ফি',
+                    dueDate: '2026-12-25',
+                    dueTime: '15:00',
+                    status: 'pending'
+                },
+                {
+                    id: 'tx-4',
+                    personId: 'FH-002',
+                    name: 'নাদিয়া ইসলাম',
+                    phone: '01812-334455',
+                    address: 'স্টেশন রোড, ময়মনসিংহ',
+                    type: 'paid',
+                    amount: 1000,
+                    reason: 'আংশিক পরিশোধ',
+                    dueDate: '2026-12-22',
+                    dueTime: '10:00',
+                    status: 'settled'
+                },
+                {
+                    id: 'tx-5',
+                    personId: 'FH-003',
+                    name: 'রাফি আহমেদ',
+                    phone: '01911-223344',
+                    address: 'কলেজ রোড, মুক্তাগাছা',
+                    type: 'lent',
+                    amount: 4500,
+                    reason: 'ল্যাপটপ মেরামত',
+                    dueDate: '2026-12-27',
+                    dueTime: '16:00',
+                    status: 'pending'
+                }
+            ];
+
+            const I18N = {
+                bn: {
+                    appTitle: 'লেনদেন ট্র্যাকার ',
+                    appSubtitle: 'ব্যক্তিগত খাতা ও লেনদেন ট্র্যাকার',
+                    colorBtn: 'কালার',
+                    themeOcean: 'ডিপ ওশান ব্লু',
+                    themeBeige: 'বেইজ',
+                    themeCream: 'ক্রিম',
+                    themeForest: 'ডিপ ফরেস্ট গ্রিন',
+                    themeMidnight: 'মিডনাইট ব্লু',
+                    themeCharcoal: 'চারকোল',
+                    themeBurgundy: 'বারগান্ডি',
+                    newTransaction: 'নতুন লেনদেন',
+                    editTransaction: 'লেনদেন সম্পাদনা',
+                    pageATitle: 'ধার দিয়েছি ও ফেরত পেয়েছি',
+                    pageBTitle: 'ধার নিয়েছি ও ফেরত দিয়েছি',
+                    totalLent: 'মোট ধার দিয়েছি',
+                    totalReceived: 'মোট ফেরত পেয়েছি',
+                    dueReceivable: 'বকেয়া পাবো',
+                    totalBorrowed: 'মোট ধার নিয়েছি',
+                    totalPaid: 'মোট ফেরত দিয়েছি',
+                    duePayable: 'বকেয়া দিবো',
+                    willReceive: 'পাবো',
+                    willPay: 'দিবো',
+                    personsTitle: 'লেনদেন ',
+                    personSearchPlaceholder: 'নাম, ফোন বা FH-001 লিখে খুঁজুন...',
+                    noPersonsFound: 'এই পেজে কোনো ব্যক্তি পাওয়া যায়নি।',
+                    addForPerson: 'এই ব্যক্তির নতুন লেনদেন',
+                    backToAll: 'সব লেনদেন দেখুন',
+                    smartReminders: 'স্মার্ট রিমাইন্ডার',
+                    historyTitle: 'লেনদেনের ইতিহাস',
+                    txSearchPlaceholder: 'লেনদেনের কারণ, নাম বা FH-001 লিখে খুঁজুন...',
+                    filterAll: 'সব',
+                    typeLent: 'ধার দিয়েছি',
+                    typeBorrowed: 'ধার নিয়েছি',
+                    typeReceived: 'ফেরত পেয়েছি',
+                    typePaid: 'ফেরত দিয়েছি',
+                    colPerson: 'আইডি ও ব্যক্তির তথ্য',
+                    colType: 'ধরন',
+                    colAmount: 'পরিমাণ',
+                    colReason: 'লেনদেনের কারণ',
+                    colDate: 'ফেরতের তারিখ ও সময়',
+                    colStatus: 'অবস্থা',
+                    colActions: 'অ্যাকশন',
+                    statusPending: 'বাকি আছে',
+                    statusSettled: 'পরিশোধিত',
+                    statusOverdue: 'মেয়াদোত্তীর্ণ',
+                    noTransactions: 'এই পেজে কোনো লেনদেন পাওয়া যায়নি।',
+                    youGet: 'আপনি পাবেন',
+                    youOwe: 'আপনি দেবেন',
+                    settledTxt: 'পরিশোধিত',
+                    selectPersonLabel: 'ব্যক্তি নির্বাচন করুন',
+                    addNewPersonOption: '+ নতুন ব্যক্তি যোগ করুন',
+                    personIdLabel: 'আইডি (FH-)',
+                    nameLabel: 'নাম *',
+                    phoneLabel: 'ফোন নম্বর',
+                    addressLabel: 'ঠিকানা ',
+                    typeLabel: 'লেনদেনের ধরন *',
+                    amountLabel: 'পরিমাণ (৳) *',
+                    statusLabel: 'অবস্থা',
+                    reasonLabel: 'লেনদেনের কারণ *',
+                    dueDateLabel: 'ফেরতের তারিখ',
+                    dueTimeLabel: 'সময়',
+                    cancelBtn: 'বাতিল',
+                    saveBtn: 'সংরক্ষণ করুন',
+                    upcoming: 'আসন্ন',
+                    reminderText: 'টি জরুরি রিমাইন্ডার আছে',
+                    noReminders: 'এই মুহূর্তে কোনো জরুরি রিমাইন্ডার নেই।',
+                    savedMsg: 'লেনদেন সংরক্ষিত হয়েছে!',
+                    deletedMsg: 'লেনদেন মুছে ফেলা হয়েছে।',
+                    settledMsg: 'পরিশোধিত হিসেবে চিহ্নিত হয়েছে!'
+                },
+                en: {
+                    appTitle: 'Transaction Tracker',
+                    appSubtitle: 'Personal Ledger & Transaction Manager',
+                    colorBtn: 'Color',
+                    themeOcean: 'Deep Ocean Blue',
+                    themeBeige: 'Beige',
+                    themeCream: 'Cream',
+                    themeForest: 'Deep Forest Green',
+                    themeMidnight: 'Midnight Blue',
+                    themeCharcoal: 'Charcoal',
+                    themeBurgundy: 'Burgundy',
+                    newTransaction: 'New Transaction',
+                    editTransaction: 'Edit Transaction',
+                    pageATitle: 'Lent & Received',
+                    pageBTitle: 'Borrowed & Paid Back',
+                    totalLent: 'Total Lent',
+                    totalReceived: 'Total Received',
+                    dueReceivable: 'You Will Get',
+                    totalBorrowed: 'Total Borrowed',
+                    totalPaid: 'Total Paid Back',
+                    duePayable: 'You Will Pay',
+                    willReceive: 'To Get',
+                    willPay: 'To Pay',
+                    personsTitle: 'Transaction',
+                    personSearchPlaceholder: 'Search name, phone or FH-001...',
+                    noPersonsFound: 'No matching person on this page.',
+                    addForPerson: 'New Entry for Person',
+                    backToAll: 'View All Transactions',
+                    smartReminders: 'Smart Reminders',
+                    historyTitle: 'Transaction History',
+                    txSearchPlaceholder: 'Search reason, name or FH-001...',
+                    filterAll: 'All',
+                    typeLent: 'Lent',
+                    typeBorrowed: 'Borrowed',
+                    typeReceived: 'Received Back',
+                    typePaid: 'Paid Back',
+                    colPerson: 'ID & Person Info',
+                    colType: 'Type',
+                    colAmount: 'Amount',
+                    colReason: 'Reason',
+                    colDate: 'Return Date & Time',
+                    colStatus: 'Status',
+                    colActions: 'Actions',
+                    statusPending: 'Pending',
+                    statusSettled: 'Settled',
+                    statusOverdue: 'Overdue',
+                    noTransactions: 'No transactions on this page.',
+                    youGet: 'You will receive',
+                    youOwe: 'You owe',
+                    settledTxt: 'Settled',
+                    selectPersonLabel: 'Select Person',
+                    addNewPersonOption: '+ Add New Person',
+                    personIdLabel: 'ID (FH-)',
+                    nameLabel: 'Name *',
+                    phoneLabel: 'Phone Number',
+                    addressLabel: 'Address / Note',
+                    typeLabel: 'Transaction Type *',
+                    amountLabel: 'Amount (৳) *',
+                    statusLabel: 'Status',
+                    reasonLabel: 'Reason *',
+                    dueDateLabel: 'Return Date',
+                    dueTimeLabel: 'Time',
+                    cancelBtn: 'Cancel',
+                    saveBtn: 'Save',
+                    upcoming: 'Upcoming',
+                    reminderText: 'urgent reminders',
+                    noReminders: 'No urgent reminders right now.',
+                    savedMsg: 'Transaction saved!',
+                    deletedMsg: 'Transaction deleted.',
+                    settledMsg: 'Marked as settled!'
+                }
+            };
+
+            function safeGetStorage(key) {
+                try { return window.localStorage.getItem(key); } catch (e) { return null; }
+            }
+
+            function safeSetStorage(key, value) {
+                try { window.localStorage.setItem(key, value); } catch (e) {}
+            }
+
+            function loadTransactions() {
+                try {
+                    const raw = safeGetStorage(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                    }
+                } catch (e) {}
+                safeSetStorage(STORAGE_KEY, JSON.stringify(DEFAULT_TRANSACTIONS));
+                return DEFAULT_TRANSACTIONS.map(item => Object.assign({}, item));
+            }
+
+            function saveTransactions() {
+                safeSetStorage(STORAGE_KEY, JSON.stringify(transactions));
+            }
+
+            function loadPrefs() {
+                try {
+                    const raw = safeGetStorage(PREF_KEY);
+                    return raw ? JSON.parse(raw) : {};
+                } catch (e) { return {}; }
+            }
+
+            function savePrefs() {
+                safeSetStorage(PREF_KEY, JSON.stringify({
+                    lang: currentLang,
+                    theme: currentTheme,
+                    mode: currentMode
+                }));
+            }
+
+            let transactions = loadTransactions();
+            let prefs = loadPrefs();
+            let currentLang = prefs.lang || 'bn';
+            let currentTheme = prefs.theme || 'ocean';
+            let currentMode = prefs.mode || 'dark';
+            let activePage = 'groupA'; // 'groupA' (lent/received) or 'groupB' (borrowed/paid)
+            let selectedPersonId = null;
+            let activeFilter = 'all';
+
+            function t(key) {
+                return (I18N[currentLang] && I18N[currentLang][key]) || key;
+            }
+
+            function toBnDigits(str) {
+                if (currentLang !== 'bn') return String(str);
+                const map = { '0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯' };
+                return String(str).replace(/[0-9]/g, d => map[d]);
+            }
+
+            function formatMoney(num) {
+                return '৳ ' + toBnDigits(Math.abs(Number(num) || 0).toLocaleString('en-US'));
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function showToast(msg) {
+                const el = document.getElementById('toast');
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.add('show');
+                setTimeout(() => el.classList.remove('show'), 2500);
+            }
+
+            function getPageTransactions(pageKey) {
+                const target = pageKey || activePage;
+                if (target === 'groupA') {
+                    return transactions.filter(tx => tx.type === 'lent' || tx.type === 'received');
+                }
+                return transactions.filter(tx => tx.type === 'borrowed' || tx.type === 'paid');
+            }
+
+            function getAllPersonsList() {
+                const map = new Map();
+                transactions.forEach(tx => {
+                    if (!map.has(tx.personId)) {
+                        map.set(tx.personId, {
+                            personId: tx.personId,
+                            name: tx.name,
+                            phone: tx.phone || '',
+                            address: tx.address || ''
+                        });
+                    } else {
+                        const p = map.get(tx.personId);
+                        p.name = tx.name;
+                        if (tx.phone) p.phone = tx.phone;
+                        if (tx.address) p.address = tx.address;
+                    }
+                });
+                return Array.from(map.values()).sort((a, b) => a.personId.localeCompare(b.personId));
+            }
+
+            function getPagePersonsList() {
+                const pageTxs = getPageTransactions();
+                const map = new Map();
+                pageTxs.forEach(tx => {
+                    if (!map.has(tx.personId)) {
+                        map.set(tx.personId, {
+                            personId: tx.personId,
+                            name: tx.name,
+                            phone: tx.phone || '',
+                            address: tx.address || ''
+                        });
+                    }
+                });
+                return Array.from(map.values()).sort((a, b) => a.personId.localeCompare(b.personId));
+            }
+
+            function getNextPersonId() {
+                let max = 0;
+                getAllPersonsList().forEach(p => {
+                    const m = String(p.personId).match(/FH-(\d+)/i);
+                    if (m) max = Math.max(max, parseInt(m[1], 10));
+                });
+                return 'FH-' + String(max + 1).padStart(3, '0');
+            }
+
+            function calculatePageStats(list, pageKey) {
+                const target = pageKey || activePage;
+                let debt = 0, returned = 0;
+                list.forEach(tx => {
+                    const amt = Number(tx.amount) || 0;
+                    if (target === 'groupA') {
+                        if (tx.type === 'lent') debt += amt;
+                        else if (tx.type === 'received') returned += amt;
+                    } else {
+                        if (tx.type === 'borrowed') debt += amt;
+                        else if (tx.type === 'paid') returned += amt;
+                    }
+                });
+                return { debt, returned, balance: debt - returned };
+            }
+
+            function applyAppearanceAndLang() {
+                document.documentElement.setAttribute('data-theme', currentTheme);
+                document.documentElement.setAttribute('data-mode', currentMode);
+                document.documentElement.setAttribute('lang', currentLang);
+
+                document.getElementById('modeToggle').textContent = currentMode === 'dark' ? '☀' : '🌙';
+                document.getElementById('langToggle').textContent = currentLang === 'bn' ? 'EN' : 'বাংলা';
+
+                document.querySelectorAll('.theme-option-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-set-theme') === currentTheme);
+                });
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    el.textContent = t(el.getAttribute('data-i18n'));
+                });
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+                });
+            }
+
+            function renderTabsAndSummary() {
+                const txsA = getPageTransactions('groupA');
+                const txsB = getPageTransactions('groupB');
+                document.getElementById('tabCountA').textContent = toBnDigits(txsA.length);
+                document.getElementById('tabCountB').textContent = toBnDigits(txsB.length);
+                document.getElementById('tabGroupA').classList.toggle('active', activePage === 'groupA');
+                document.getElementById('tabGroupB').classList.toggle('active', activePage === 'groupB');
+
+                const pageTxs = activePage === 'groupA' ? txsA : txsB;
+                const stats = calculatePageStats(pageTxs, activePage);
+
+                if (activePage === 'groupA') {
+                    document.getElementById('sumDebtLabel').textContent = t('totalLent');
+                    document.getElementById('sumReturnLabel').textContent = t('totalReceived');
+                    document.getElementById('sumBalLabel').textContent = t('dueReceivable');
+                    document.getElementById('sumDebtSub').textContent = t('typeLent');
+                    document.getElementById('sumReturnSub').textContent = t('typeReceived');
+                    document.getElementById('sumBalSub').textContent = stats.balance > 0 ? t('youGet') : t('settledTxt');
+                    document.getElementById('sumBalVal').className = 'summary-value ' + (stats.balance > 0 ? 'text-return' : 'text-brand');
+                } else {
+                    document.getElementById('sumDebtLabel').textContent = t('totalBorrowed');
+                    document.getElementById('sumReturnLabel').textContent = t('totalPaid');
+                    document.getElementById('sumBalLabel').textContent = t('duePayable');
+                    document.getElementById('sumDebtSub').textContent = t('typeBorrowed');
+                    document.getElementById('sumReturnSub').textContent = t('typePaid');
+                    document.getElementById('sumBalSub').textContent = stats.balance > 0 ? t('youOwe') : t('settledTxt');
+                    document.getElementById('sumBalVal').className = 'summary-value ' + (stats.balance > 0 ? 'text-debt' : 'text-brand');
+                }
+
+                document.getElementById('sumDebtVal').textContent = formatMoney(stats.debt);
+                document.getElementById('sumReturnVal').textContent = formatMoney(stats.returned);
+                document.getElementById('sumBalVal').textContent = formatMoney(stats.balance);
+            }
+
+            function renderPersons() {
+                const q = document.getElementById('personSearch').value.trim().toLowerCase();
+                const pagePersons = getPagePersonsList();
+                const pageTxs = getPageTransactions();
+
+                const exact = pagePersons.find(p => p.personId.toLowerCase() === q);
+                if (exact && q.startsWith('fh-')) {
+                    selectedPersonId = exact.personId;
+                }
+
+                const filtered = pagePersons.filter(p => !q ||
+                    p.personId.toLowerCase().includes(q) ||
+                    p.name.toLowerCase().includes(q) ||
+                    (p.phone || '').toLowerCase().includes(q) ||
+                    (p.address || '').toLowerCase().includes(q)
+                );
+
+                document.getElementById('personsCount').textContent = toBnDigits(pagePersons.length);
+                const grid = document.getElementById('personsGrid');
+                const empty = document.getElementById('personsEmpty');
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '';
+                    empty.style.display = 'block';
+                    return;
+                }
+                empty.style.display = 'none';
+
+                const debtLbl = activePage === 'groupA' ? t('typeLent') : t('typeBorrowed');
+                const retLbl = activePage === 'groupA' ? t('typeReceived') : t('typePaid');
+                const balLbl = activePage === 'groupA' ? t('willReceive') : t('willPay');
+                const balCls = activePage === 'groupA' ? 'text-return' : 'text-debt';
+
+                grid.innerHTML = filtered.map(p => {
+                    const stats = calculatePageStats(pageTxs.filter(tx => tx.personId === p.personId), activePage);
+                    const activeCls = selectedPersonId === p.personId ? 'active' : '';
+                    return `
+                        <div class="person-card ${activeCls}" data-person-id="${escapeHtml(p.personId)}">
+                            <div class="person-card-top">
+                                <div>
+                                    <div class="person-card-name">${escapeHtml(p.name)}</div>
+                                    <div class="person-card-meta">
+                                        <span>📞 ${escapeHtml(p.phone || '-')}</span>
+                                        <span>📍 ${escapeHtml(p.address || '-')}</span>
+                                    </div>
+                                </div>
+                                <span class="cga-id-box ${activeCls}" data-person-id="${escapeHtml(p.personId)}">${escapeHtml(p.personId)}</span>
+                            </div>
+                            <div class="person-card-stats">
+                                <div class="p-stat-box">
+                                    <span class="p-stat-label">${debtLbl}</span>
+                                    <span class="p-stat-val text-debt">${formatMoney(stats.debt)}</span>
+                                </div>
+                                <div class="p-stat-box">
+                                    <span class="p-stat-label">${retLbl}</span>
+                                    <span class="p-stat-val text-return">${formatMoney(stats.returned)}</span>
+                                </div>
+                                <div class="p-stat-box">
+                                    <span class="p-stat-label">${balLbl}</span>
+                                    <span class="p-stat-val ${balCls}">${formatMoney(stats.balance)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderLedgerBanner() {
+                const banner = document.getElementById('ledgerBanner');
+                if (!selectedPersonId) { banner.classList.remove('show'); return; }
+                const pTxs = getPageTransactions().filter(tx => tx.personId === selectedPersonId);
+                if (pTxs.length === 0) { selectedPersonId = null; banner.classList.remove('show'); return; }
+
+                const sample = pTxs[0];
+                const stats = calculatePageStats(pTxs, activePage);
+
+                document.getElementById('ledgerAvatar').textContent = (sample.name || '?').charAt(0);
+                document.getElementById('ledgerName').textContent = sample.name;
+                document.getElementById('ledgerId').textContent = sample.personId;
+                document.getElementById('ledgerPhone').textContent = '📞 ' + (sample.phone || '-');
+                document.getElementById('ledgerAddress').textContent = '📍 ' + (sample.address || '-');
+
+                document.getElementById('ledgerDebtLabel').textContent = activePage === 'groupA' ? t('typeLent') : t('typeBorrowed');
+                document.getElementById('ledgerReturnLabel').textContent = activePage === 'groupA' ? t('typeReceived') : t('typePaid');
+                document.getElementById('ledgerBalLabel').textContent = activePage === 'groupA' ? t('dueReceivable') : t('duePayable');
+
+                document.getElementById('ledgerDebtVal').textContent = formatMoney(stats.debt);
+                document.getElementById('ledgerReturnVal').textContent = formatMoney(stats.returned);
+                document.getElementById('ledgerBalVal').textContent = formatMoney(stats.balance);
+                document.getElementById('ledgerBalVal').className = 'val ' + (activePage === 'groupA' ? 'text-return' : 'text-debt');
+
+                banner.classList.add('show');
+            }
+
+            function renderReminders() {
+                const todayStr = new Date().toISOString().split('T')[0];
+                const urgent = getPageTransactions().filter(tx => tx.status === 'pending' && tx.dueDate)
+                    .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+
+                document.getElementById('reminderCount').textContent = toBnDigits(urgent.length);
+                document.getElementById('reminderSummaryText').textContent = urgent.length > 0
+                    ? `(${toBnDigits(urgent.length)} ${t('reminderText')})` : '';
+
+                const listEl = document.getElementById('reminderList');
+                if (urgent.length === 0) {
+                    listEl.innerHTML = `<div style="font-size:0.84rem; color:var(--text-muted);">${t('noReminders')}</div>`;
+                    return;
+                }
+                listEl.innerHTML = urgent.map(tx => {
+                    const isOverdue = tx.dueDate < todayStr;
+                    const colorCls = (tx.type === 'lent' || tx.type === 'borrowed') ? 'text-debt' : 'text-return';
+                    return `
+                        <div class="reminder-item ${isOverdue ? 'overdue' : ''}">
+                            <div>
+                                <strong>${escapeHtml(tx.name)}</strong>
+                                <span class="cga-id-box" data-person-id="${escapeHtml(tx.personId)}" style="margin-left:6px; font-size:0.68rem; padding:1px 6px;">${escapeHtml(tx.personId)}</span>
+                                <span style="margin-left:8px; color:var(--text-secondary);">${escapeHtml(tx.reason)}</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <strong class="${colorCls}">${formatMoney(tx.amount)}</strong>
+                                <span style="font-size:0.78rem; color:var(--text-secondary);">${toBnDigits(tx.dueDate)} ${tx.dueTime ? toBnDigits(tx.dueTime) : ''}</span>
+                                <span class="status-badge ${isOverdue ? 'status-overdue' : 'status-pending'}">${isOverdue ? t('statusOverdue') : t('upcoming')}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderFilterPills() {
+                const container = document.getElementById('filterPills');
+                const options = activePage === 'groupA'
+                    ? [
+                        { key: 'all', label: t('filterAll') },
+                        { key: 'lent', label: t('typeLent') },
+                        { key: 'received', label: t('typeReceived') }
+                    ]
+                    : [
+                        { key: 'all', label: t('filterAll') },
+                        { key: 'borrowed', label: t('typeBorrowed') },
+                        { key: 'paid', label: t('typePaid') }
+                    ];
+
+                if (!options.some(o => o.key === activeFilter)) activeFilter = 'all';
+
+                container.innerHTML = options.map(o =>
+                    `<button type="button" class="pill ${activeFilter === o.key ? 'active' : ''}" data-filter="${o.key}">${o.label}</button>`
+                ).join('');
+            }
+
+            function renderTable() {
+                const q = document.getElementById('txSearch').value.trim().toLowerCase();
+                const pageTxs = getPageTransactions();
+
+                const exact = getPagePersonsList().find(p => p.personId.toLowerCase() === q);
+                if (exact && q.startsWith('fh-')) {
+                    selectedPersonId = exact.personId;
+                    renderLedgerBanner();
+                }
+
+                const todayStr = new Date().toISOString().split('T')[0];
+                const filtered = pageTxs.filter(tx => {
+                    if (selectedPersonId && tx.personId !== selectedPersonId) return false;
+                    if (activeFilter !== 'all' && tx.type !== activeFilter) return false;
+                    if (q) {
+                        const hit = tx.personId.toLowerCase().includes(q) ||
+                            tx.name.toLowerCase().includes(q) ||
+                            tx.reason.toLowerCase().includes(q) ||
+                            (tx.phone || '').toLowerCase().includes(q);
+                        if (!hit) return false;
+                    }
+                    return true;
+                });
+
+                document.getElementById('txCount').textContent = toBnDigits(filtered.length);
+                const tbody = document.getElementById('txTableBody');
+                const empty = document.getElementById('txEmpty');
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = '';
+                    empty.style.display = 'block';
+                    return;
+                }
+                empty.style.display = 'none';
+
+                const typeLabels = {
+                    lent: `↗ ${t('typeLent')}`,
+                    received: `↓ ${t('typeReceived')}`,
+                    borrowed: `↙ ${t('typeBorrowed')}`,
+                    paid: `↑ ${t('typePaid')}`
+                };
+
+                tbody.innerHTML = filtered.map(tx => {
+                    const isDebt = tx.type === 'lent' || tx.type === 'borrowed';
+                    const badgeCls = isDebt ? 'type-debt' : 'type-return';
+                    const amtCls = isDebt ? 'text-debt' : 'text-return';
+                    let sCls = 'status-pending', sLbl = t('statusPending');
+                    if (tx.status === 'settled') { sCls = 'status-settled'; sLbl = t('statusSettled'); }
+                    else if (tx.dueDate && tx.dueDate < todayStr) { sCls = 'status-overdue'; sLbl = t('statusOverdue'); }
+
+                    return `
+                        <tr>
+                            <td>
+                                <div class="person-cell">
+                                    <span class="cga-id-box ${selectedPersonId === tx.personId ? 'active' : ''}" data-person-id="${escapeHtml(tx.personId)}">${escapeHtml(tx.personId)}</span>
+                                    <div>
+                                        <div style="font-weight:700;">${escapeHtml(tx.name)}</div>
+                                        <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(tx.phone || '-')}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="type-badge ${badgeCls}">${typeLabels[tx.type]}</span></td>
+                            <td class="${amtCls}" style="font-weight:700; white-space:nowrap;">${formatMoney(tx.amount)}</td>
+                            <td>${escapeHtml(tx.reason)}</td>
+                            <td>
+                                <div style="font-weight:600;">${tx.dueDate ? toBnDigits(tx.dueDate) : '-'}</div>
+                                <div style="font-size:0.74rem; color:var(--text-muted);">${tx.dueTime ? toBnDigits(tx.dueTime) : ''}</div>
+                            </td>
+                            <td><span class="status-badge ${sCls}">${sLbl}</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    ${tx.status !== 'settled' ? `<button type="button" class="icon-btn-sm settle" data-action="settle" data-id="${escapeHtml(tx.id)}" title="Mark Settled">✓</button>` : ''}
+                                    <button type="button" class="icon-btn-sm" data-action="edit" data-id="${escapeHtml(tx.id)}" title="Edit">✎</button>
+                                    <button type="button" class="icon-btn-sm del" data-action="delete" data-id="${escapeHtml(tx.id)}" title="Delete">🗑</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            function renderAll() {
+                applyAppearanceAndLang();
+                renderTabsAndSummary();
+                renderPersons();
+                renderLedgerBanner();
+                renderReminders();
+                renderFilterPills();
+                renderTable();
+            }
+
+            function selectPerson(pid) {
+                selectedPersonId = pid;
+                renderAll();
+                const banner = document.getElementById('ledgerBanner');
+                if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            // Modal helpers
+            const modal = document.getElementById('txModal');
+            const personSelect = document.getElementById('personSelect');
+
+            function populatePersonDropdown(preselectId) {
+                const persons = getAllPersonsList();
+                personSelect.innerHTML = `<option value="__new__">${t('addNewPersonOption')}</option>` +
+                    persons.map(p => `<option value="${escapeHtml(p.personId)}">${escapeHtml(p.personId)} — ${escapeHtml(p.name)}</option>`).join('');
+                personSelect.value = preselectId || '__new__';
+                applyDropdown();
+            }
+
+            function applyDropdown() {
+                const val = personSelect.value;
+                if (val === '__new__') {
+                    document.getElementById('inputPersonId').value = getNextPersonId();
+                    document.getElementById('inputName').value = '';
+                    document.getElementById('inputPhone').value = '';
+                    document.getElementById('inputAddress').value = '';
+                } else {
+                    const p = getAllPersonsList().find(x => x.personId === val);
+                    if (p) {
+                        document.getElementById('inputPersonId').value = p.personId;
+                        document.getElementById('inputName').value = p.name;
+                        document.getElementById('inputPhone').value = p.phone;
+                        document.getElementById('inputAddress').value = p.address;
+                    }
+                }
+            }
+
+            function openModal(txToEdit, preselectPid) {
+                document.getElementById('txForm').reset();
+                if (txToEdit) {
+                    document.getElementById('modalTitle').textContent = t('editTransaction');
+                    document.getElementById('editTxId').value = txToEdit.id;
+                    populatePersonDropdown(txToEdit.personId);
+                    document.getElementById('inputPersonId').value = txToEdit.personId;
+                    document.getElementById('inputName').value = txToEdit.name;
+                    document.getElementById('inputPhone').value = txToEdit.phone || '';
+                    document.getElementById('inputAddress').value = txToEdit.address || '';
+                    const radio = document.querySelector(`input[name="txType"][value="${txToEdit.type}"]`);
+                    if (radio) radio.checked = true;
+                    document.getElementById('inputAmount').value = txToEdit.amount;
+                    document.getElementById('inputReason').value = txToEdit.reason;
+                    document.getElementById('inputDueDate').value = txToEdit.dueDate || '';
+                    document.getElementById('inputDueTime').value = txToEdit.dueTime || '';
+                    document.getElementById('inputStatus').value = txToEdit.status || 'pending';
+                } else {
+                    document.getElementById('modalTitle').textContent = t('newTransaction');
+                    document.getElementById('editTxId').value = '';
+                    populatePersonDropdown(preselectPid || selectedPersonId || null);
+                    const defaultType = activePage === 'groupA' ? 'lent' : 'borrowed';
+                    const radio = document.querySelector(`input[name="txType"][value="${defaultType}"]`);
+                    if (radio) radio.checked = true;
+                    document.getElementById('inputStatus').value = 'pending';
+                }
+                modal.classList.add('open');
+            }
+
+            function closeModal() { modal.classList.remove('open'); }
+
+            // Single Color Theme Button & Outside Click Close
+            const themeDropdownBtn = document.getElementById('themeDropdownBtn');
+            const themeMenu = document.getElementById('themeMenu');
+            const themeDropdownWrap = document.getElementById('themeDropdownWrap');
+
+            themeDropdownBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = themeMenu.classList.toggle('open');
+                themeDropdownBtn.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            themeMenu.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-set-theme]');
+                if (!btn) return;
+                currentTheme = btn.getAttribute('data-set-theme');
+                savePrefs();
+                applyAppearanceAndLang();
+                themeMenu.classList.remove('open');
+                themeDropdownBtn.setAttribute('aria-expanded', 'false');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!themeDropdownWrap.contains(e.target)) {
+                    themeMenu.classList.remove('open');
+                    themeDropdownBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Page Tabs
+            document.querySelectorAll('.page-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activePage = btn.getAttribute('data-page');
+                    selectedPersonId = null;
+                    activeFilter = 'all';
+                    document.getElementById('personSearch').value = '';
+                    document.getElementById('txSearch').value = '';
+                    renderAll();
+                });
+            });
+
+            // Header toggles
+            document.getElementById('langToggle').addEventListener('click', () => {
+                currentLang = currentLang === 'bn' ? 'en' : 'bn';
+                savePrefs();
+                renderAll();
+            });
+
+            document.getElementById('modeToggle').addEventListener('click', () => {
+                currentMode = currentMode === 'dark' ? 'light' : 'dark';
+                savePrefs();
+                applyAppearanceAndLang();
+            });
+
+            document.getElementById('addNewBtn').addEventListener('click', () => openModal(null, null));
+            document.getElementById('ledgerAddBtn').addEventListener('click', () => openModal(null, selectedPersonId));
+            document.getElementById('ledgerBackBtn').addEventListener('click', () => {
+                selectedPersonId = null;
+                document.getElementById('txSearch').value = '';
+                document.getElementById('personSearch').value = '';
+                renderAll();
+            });
+
+            document.getElementById('personSearch').addEventListener('input', () => { renderPersons(); renderLedgerBanner(); renderTable(); });
+            document.getElementById('txSearch').addEventListener('input', () => { renderTable(); renderLedgerBanner(); });
+
+            // Delegated Events
+            document.getElementById('filterPills').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-filter]');
+                if (!btn) return;
+                activeFilter = btn.getAttribute('data-filter');
+                renderFilterPills();
+                renderTable();
+            });
+
+            document.getElementById('personsGrid').addEventListener('click', (e) => {
+                const target = e.target.closest('[data-person-id]');
+                if (target) selectPerson(target.getAttribute('data-person-id'));
+            });
+
+            document.getElementById('reminderList').addEventListener('click', (e) => {
+                const target = e.target.closest('[data-person-id]');
+                if (target) selectPerson(target.getAttribute('data-person-id'));
+            });
+
+            document.getElementById('txTableBody').addEventListener('click', (e) => {
+                const personEl = e.target.closest('[data-person-id]');
+                if (personEl) {
+                    selectPerson(personEl.getAttribute('data-person-id'));
+                    return;
+                }
+                const actionBtn = e.target.closest('[data-action]');
+                if (!actionBtn) return;
+                const action = actionBtn.getAttribute('data-action');
+                const id = actionBtn.getAttribute('data-id');
+
+                if (action === 'settle') {
+                    const tx = transactions.find(x => x.id === id);
+                    if (tx) {
+                        tx.status = 'settled';
+                        saveTransactions();
+                        renderAll();
+                        showToast(t('settledMsg'));
+                    }
+                } else if (action === 'edit') {
+                    const tx = transactions.find(x => x.id === id);
+                    if (tx) openModal(tx, null);
+                } else if (action === 'delete') {
+                    transactions = transactions.filter(x => x.id !== id);
+                    saveTransactions();
+                    renderAll();
+                    showToast(t('deletedMsg'));
+                }
+            });
+
+            document.getElementById('reminderToggle').addEventListener('click', () => {
+                const list = document.getElementById('reminderList');
+                const open = list.classList.toggle('open');
+                document.getElementById('reminderChevron').textContent = open ? '▲' : '▼';
+            });
+
+            personSelect.addEventListener('change', applyDropdown);
+            document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+            document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+            modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+            document.getElementById('txForm').addEventListener('submit', e => {
+                e.preventDefault();
+                const editId = document.getElementById('editTxId').value;
+                const typeEl = document.querySelector('input[name="txType"]:checked');
+                const typeVal = typeEl ? typeEl.value : (activePage === 'groupA' ? 'lent' : 'borrowed');
+                const payload = {
+                    id: editId || ('tx-' + Date.now()),
+                    personId: document.getElementById('inputPersonId').value.trim(),
+                    name: document.getElementById('inputName').value.trim(),
+                    phone: document.getElementById('inputPhone').value.trim(),
+                    address: document.getElementById('inputAddress').value.trim(),
+                    type: typeVal,
+                    amount: parseFloat(document.getElementById('inputAmount').value) || 0,
+                    reason: document.getElementById('inputReason').value.trim(),
+                    dueDate: document.getElementById('inputDueDate').value,
+                    dueTime: document.getElementById('inputDueTime').value,
+                    status: document.getElementById('inputStatus').value
+                };
+                if (editId) {
+                    const idx = transactions.findIndex(x => x.id === editId);
+                    if (idx !== -1) transactions[idx] = payload;
+                } else {
+                    transactions.unshift(payload);
+                }
+                // Automatically switch to the page matching the saved transaction type
+                activePage = (typeVal === 'lent' || typeVal === 'received') ? 'groupA' : 'groupB';
+                saveTransactions();
+                closeModal();
+                renderAll();
+                showToast(t('savedMsg'));
+            });
+
+            renderAll();
+        });
+    </script>
+</body>
+</html>
